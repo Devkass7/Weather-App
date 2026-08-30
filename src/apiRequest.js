@@ -4,6 +4,11 @@ const apiKey = "XXEC24UHF3CV4XMVKGBFNFY6H"
 
 let weatherData = ''
 
+const celcius = "&#x2103";
+const fa = "F"
+
+const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
 async function getWeather() {
     const place = "kasoa" //document.getElementById("location").value;
 
@@ -17,7 +22,8 @@ async function getWeather() {
     }
 
     mainContent()
-    console.log(weatherData)
+    futureCast()
+   
 }
 
 
@@ -25,7 +31,8 @@ function mainContent(){
     const main = document.getElementById("main");
     const newDiv = document.createElement("div");
     newDiv.className = "now";
-    newDiv.innerHTML = ` <h2>${weatherData.days[0].temp}</h2>
+    newDiv.innerHTML = ` 
+    <h2>${weatherData.days[0].temp}</h2>
             <div class="top">
             <p>${weatherData.resolvedAddress} feels like ${weatherData.days[0].feelslike}</p>
             <p>Humidity: ${weatherData.days[0].humidity}</p>
@@ -33,9 +40,79 @@ function mainContent(){
             <div class="description">
             <p>Decription: ${weatherData.description}</p></div>`
 
+    main.innerHTML = "";
+
     main.appendChild(newDiv)
 }
 
+function futureCast(){
+
+    const f = document.createElement("div");
+    f.className = "future";
+
+    const future = document.getElementById("aside");
+    
+    function weatherInfo(day, temp, date,feelslike) {
+  this.day = day;
+  this.date = date;
+  this.temp = temp;
+  this.feelslike = feelslike
+
+  this.createCard = function() {
+    const daydata = {
+      "day": this.day,
+      "date":this.date,
+      "temp": this.temp,
+      "feelslike": this.feelslike
+    };
+    return daydata;
+  };
+}
+
+
+const info = []
+
+for (let i = 1; i < weatherData.days.length -8; i++) {
+  const day = weatherData.days[i].datetime;
+  const dayName = days[new Date(day).getDay()];
+  const temperature = weatherData.days[i].temp;
+  const feelslike = weatherData.days[i].feelslike;
+  
+
+  const item1 = new weatherInfo(dayName, temperature,day, feelslike);
+  info.push(item1.createCard());
+}
+
+
+info.map(element => {
+     const f = document.createElement("div");
+    f.className = "future";
+    f.innerHTML = `
+             <p class="day">${element.day}<br/> ${element.date}</p>
+          <h3>Temperature: ${element.temp}&#x2103</h3>
+           
+            <p>Would feel like ${element.feelslike}&#x2103</p>
+`
+
+    future.appendChild(f)
+    document.querySelector(".info").innerHTML= '<h2>WEATHER FORECAST FOR THE NEXT SEVEN DAYS '
+})
+}
+
+const c  = document.getElementById("c");
+const f  = document.getElementById("f");
+
+c.addEventListener("click", () => {
+    c.style.backgroundColor = "#ffff02"
+    f.style.backgroundColor = "#fff"
+
+})
+
+f.addEventListener("click", () => {
+    f.style.backgroundColor = "#ffff02"
+    c.style.backgroundColor = "#fff"
+
+})
 
 
 

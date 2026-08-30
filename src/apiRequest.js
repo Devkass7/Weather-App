@@ -10,7 +10,7 @@ let unit  = "F"
 const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 async function getWeather() {
-    const place = "kasoa" //document.getElementById("location").value;
+    const place = document.getElementById("location").value;
 
     const url = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${place}?key=${apiKey}`
     try {
@@ -21,8 +21,13 @@ async function getWeather() {
         console.log("There was an error fetching data.",error)
     }
 
-    mainContent()
+    if(!place){
+        alert("Enter location to proceed.")
+    }else{
+        mainContent()
     futureCast()
+    }
+    
    
 }
 
@@ -36,20 +41,20 @@ function mainContent(){
         newDiv.innerHTML = ` 
     <h2>${Math.round(parseFloat((weatherData.days[0].temp)-32)/1.8)}&#x2103 </h2>
             <div class="top">
-            <p>${weatherData.resolvedAddress} feels like ${weatherData.days[0].feelslike}</p>
-            <p>Humidity: ${weatherData.days[0].humidity}</p>
-            <p>Dew: ${weatherData.days[0].dew}</p> </div>
+            <p>${weatherData.resolvedAddress} feels like ${Math.round(parseFloat((weatherData.days[0].feelslike)-32)/1.8)}&#x2103</p>
+            <p>Humidity: ${weatherData.days[0].humidity}%</p>
+            <p>Dew: ${weatherData.days[0].dew}%</p> </div>
             <div class="description">
-            <p>Decription: ${weatherData.description}</p></div>`
+            <p>Description: ${weatherData.description}</p></div>`
     }else{
            newDiv.innerHTML = ` 
     <h2>${weatherData.days[0].temp} F</h2>
             <div class="top">
-            <p>${weatherData.resolvedAddress} feels like ${weatherData.days[0].feelslike}</p>
-            <p>Humidity: ${weatherData.days[0].humidity}</p>
-            <p>Dew: ${weatherData.days[0].dew}</p> </div>
+            <p>${weatherData.resolvedAddress} feels like ${weatherData.days[0].feelslike}F</p>
+            <p>Humidity: ${weatherData.days[0].humidity}%</p>
+            <p>Dew: ${weatherData.days[0].dew}%</p> </div>
             <div class="description">
-            <p>Decription: ${weatherData.description}</p></div>`
+            <p>Description: ${weatherData.description}</p></div>`
     }
     
 
@@ -101,15 +106,25 @@ info.map(element => {
    
      const f = document.createElement("div");
     f.className = "future";
-    f.innerHTML = `
-             <p class="day">${element.day}<br/> ${element.date}</p>
-          <h3>Temperature: ${element.temp}&#x2103</h3>
+    if(unit === "C"){
+         f.innerHTML = `
+             <p class="day">${element.day} ${element.date}</p>
+          <h3>Temperature: ${Math.round(parseFloat((element.temp)-32)/1.8)}&#x2103</h3>
            
-            <p>Would feel like ${element.feelslike}&#x2103</p>
-`
+            <p>Would feel like ${Math.round(parseFloat((element.feelslike)-32)/1.8)}&#x2103</p>`
+    }else{
+ f.innerHTML = `
+             <p class="day">${element.day} ${element.date}</p>
+          <h3>Temperature: ${element.temp}F</h3>
+           
+            <p>Would feel like ${element.feelslike}F</p>`
+
+        }
+   
+
 
     future.appendChild(f)
-    document.querySelector(".info").innerHTML= '<h2>WEATHER FORECAST FOR THE NEXT SEVEN DAYS '
+    document.querySelector(".info").innerHTML= '<h2>WEATHER FORECAST FOR THE NEXT SIX DAYS '
 })
 }
 
@@ -127,6 +142,7 @@ c.addEventListener("click", () => {
 f.addEventListener("click", () => {
     f.style.backgroundColor = "#ffff02"
     c.style.backgroundColor = "#fff"
+    unit = "F"
     getWeather()
 
 })
@@ -136,6 +152,7 @@ f.addEventListener("click", () => {
 
 document.getElementById("get-weather").addEventListener("click", (e) => {
     e.preventDefault();
+    
 
     getWeather()
 

@@ -114,7 +114,7 @@ info.map(element => {
             <p>Would feel like ${Math.round(parseFloat((element.feelslike)-32)/1.8)}&#x2103</p>`
     }else{
  f.innerHTML = `
-             <p class="day">${element.day} ${element.date}</p>
+             <p class="day">${element.day}, ${element.date}</p>
           <h3>Temperature: ${element.temp}F</h3>
            
             <p>Would feel like ${element.feelslike}F</p>`

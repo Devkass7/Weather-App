@@ -2,4 +2,4 @@ import "./apiRequest.js";
 
 import "./display.js"
 
-//import "./styles.css"
+import "./styles.css"

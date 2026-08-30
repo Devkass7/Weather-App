@@ -5,7 +5,7 @@ const apiKey = "XXEC24UHF3CV4XMVKGBFNFY6H"
 let weatherData = ''
 
 const celcius = "&#x2103";
-const fa = "F"
+let unit  = "F"
 
 const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
@@ -31,14 +31,27 @@ function mainContent(){
     const main = document.getElementById("main");
     const newDiv = document.createElement("div");
     newDiv.className = "now";
-    newDiv.innerHTML = ` 
-    <h2>${weatherData.days[0].temp}</h2>
+
+    if(unit === "C"){
+        newDiv.innerHTML = ` 
+    <h2>${Math.round(parseFloat((weatherData.days[0].temp)-32)/1.8)}&#x2103 </h2>
             <div class="top">
             <p>${weatherData.resolvedAddress} feels like ${weatherData.days[0].feelslike}</p>
             <p>Humidity: ${weatherData.days[0].humidity}</p>
             <p>Dew: ${weatherData.days[0].dew}</p> </div>
             <div class="description">
             <p>Decription: ${weatherData.description}</p></div>`
+    }else{
+           newDiv.innerHTML = ` 
+    <h2>${weatherData.days[0].temp} F</h2>
+            <div class="top">
+            <p>${weatherData.resolvedAddress} feels like ${weatherData.days[0].feelslike}</p>
+            <p>Humidity: ${weatherData.days[0].humidity}</p>
+            <p>Dew: ${weatherData.days[0].dew}</p> </div>
+            <div class="description">
+            <p>Decription: ${weatherData.description}</p></div>`
+    }
+    
 
     main.innerHTML = "";
 
@@ -83,8 +96,9 @@ for (let i = 1; i < weatherData.days.length -8; i++) {
   info.push(item1.createCard());
 }
 
-
+ future.innerHTML = "";
 info.map(element => {
+   
      const f = document.createElement("div");
     f.className = "future";
     f.innerHTML = `
@@ -105,12 +119,15 @@ const f  = document.getElementById("f");
 c.addEventListener("click", () => {
     c.style.backgroundColor = "#ffff02"
     f.style.backgroundColor = "#fff"
+    unit= "C"
+    getWeather()
 
 })
 
 f.addEventListener("click", () => {
     f.style.backgroundColor = "#ffff02"
     c.style.backgroundColor = "#fff"
+    getWeather()
 
 })
 
